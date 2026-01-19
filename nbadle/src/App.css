@@ -1,0 +1,513 @@
+/* ========================
+   GLOBAL STYLES
+   ======================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: #121213;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================
+   HEADER
+   ======================== */
+
+.app-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #3a3a3c;
+  position: relative;
+}
+
+.app-title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+.help-button {
+  position: absolute;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #565758;
+  background: transparent;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.help-button:hover {
+  background-color: #3a3a3c;
+}
+
+/* ========================
+   GAME CONTAINER
+   ======================== */
+
+.game-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.game-main {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 40px;
+  color: #818384;
+}
+
+.error {
+  color: #b55b5b;
+}
+
+.instructions {
+  text-align: center;
+  color: #818384;
+  padding: 40px;
+}
+
+/* ========================
+   PLAYER SEARCH
+   ======================== */
+
+.player-search {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border: 2px solid #3a3a3c;
+  border-radius: 8px;
+  background-color: #1a1a1b;
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  border-color: #538d4e;
+}
+
+.search-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.search-input::placeholder {
+  color: #565758;
+}
+
+.search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #2a2a2b;
+  border: 1px solid #3a3a3c;
+  border-radius: 8px;
+  margin-top: 4px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 100;
+  list-style: none;
+}
+
+.search-dropdown.no-results {
+  padding: 14px 16px;
+  color: #818384;
+  text-align: center;
+}
+
+.dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.dropdown-item:hover,
+.dropdown-item.highlighted {
+  background-color: #3a3a3c;
+}
+
+.player-name {
+  font-weight: 500;
+}
+
+.player-team {
+  font-size: 12px;
+  color: #818384;
+}
+
+/* ========================
+   GUESS GRID
+   ======================== */
+
+.guess-grid {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.grid-header {
+  display: grid;
+  grid-template-columns: 140px repeat(7, 80px);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.header-cell {
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #818384;
+  text-transform: uppercase;
+}
+
+.grid-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ========================
+   GUESS ROW
+   ======================== */
+
+.guess-row {
+  display: grid;
+  grid-template-columns: 140px repeat(7, 80px);
+  gap: 4px;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================
+   ATTRIBUTE CELL
+   ======================== */
+
+.attribute-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  border-radius: 4px;
+  min-height: 50px;
+  text-align: center;
+  animation: flipIn 0.5s ease-out;
+}
+
+@keyframes flipIn {
+  0% {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateX(0);
+    opacity: 1;
+  }
+}
+
+.attribute-cell.name-cell {
+  background-color: #3a3a3c;
+  font-weight: 500;
+}
+
+.attribute-cell.correct {
+  background-color: #538d4e;
+}
+
+.attribute-cell.close {
+  background-color: #b59f3b;
+}
+
+.attribute-cell.wrong {
+  background-color: #6b3a3a;
+}
+
+.cell-value {
+  font-size: 12px;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.cell-arrow {
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+/* ========================
+   WIN MESSAGE
+   ======================== */
+
+.win-message {
+  text-align: center;
+  padding: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #538d4e;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========================
+   MODAL
+   ======================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background-color: #1a1a1b;
+  border-radius: 12px;
+  padding: 32px;
+  max-width: 400px;
+  width: 100%;
+  position: relative;
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #818384;
+  font-size: 24px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.modal-close:hover {
+  color: #ffffff;
+}
+
+.modal-content h2 {
+  text-align: center;
+  margin-bottom: 16px;
+  color: #538d4e;
+}
+
+.winner-name {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.guess-count {
+  text-align: center;
+  color: #818384;
+  margin-bottom: 24px;
+}
+
+.share-button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  background-color: #538d4e;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.share-button:hover {
+  background-color: #4a7d45;
+}
+
+.come-back {
+  text-align: center;
+  color: #818384;
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+/* ========================
+   HELP MODAL
+   ======================== */
+
+.help-modal h2 {
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.help-modal h3 {
+  font-size: 14px;
+  color: #818384;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.help-modal p {
+  color: #d7dadc;
+  line-height: 1.5;
+}
+
+.help-list {
+  list-style: none;
+  padding: 0;
+}
+
+.help-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 14px;
+  color: #d7dadc;
+}
+
+.color-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.color-box.correct {
+  background-color: #538d4e;
+}
+
+.color-box.close {
+  background-color: #b59f3b;
+}
+
+.color-box.wrong {
+  background-color: #6b3a3a;
+}
+
+/* ========================
+   RESPONSIVE
+   ======================== */
+
+@media (max-width: 700px) {
+  .grid-header,
+  .guess-row {
+    grid-template-columns: 100px repeat(7, 60px);
+  }
+
+  .header-cell {
+    font-size: 9px;
+  }
+
+  .cell-value {
+    font-size: 10px;
+  }
+
+  .attribute-cell {
+    padding: 6px 2px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  .grid-header,
+  .guess-row {
+    grid-template-columns: 80px repeat(7, 50px);
+  }
+
+  .header-cell {
+    font-size: 8px;
+    padding: 6px 2px;
+  }
+
+  .cell-value {
+    font-size: 9px;
+  }
+
+  .attribute-cell {
+    padding: 4px 2px;
+    min-height: 40px;
+  }
+
+  .app-title {
+    font-size: 1.5rem;
+  }
+}
